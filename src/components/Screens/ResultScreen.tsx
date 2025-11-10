@@ -13,6 +13,7 @@ import {
   Award,
   Target,
   Clock,
+  Share2,
 } from "lucide-react";
 import Button from "../UI/Button";
 import { GameState } from "../../types/game.types";

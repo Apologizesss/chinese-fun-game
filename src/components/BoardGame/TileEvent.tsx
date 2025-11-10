@@ -34,10 +34,10 @@ const TileEvent: React.FC<TileEventProps> = ({
   const [isCorrect, setIsCorrect] = useState(false);
 
   useEffect(() => {
-    if (isOpen && question && soundEnabled && playWord) {
+    if (isOpen && question && question.word && soundEnabled && playWord) {
       playWord(question.word);
     }
-  }, [isOpen, question?.id]);
+  }, [isOpen, question?.id, soundEnabled, playWord]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -50,7 +50,7 @@ const TileEvent: React.FC<TileEventProps> = ({
   if (!tile) return null;
 
   const handleAnswerSelect = (answer: VocabularyWord) => {
-    if (selectedAnswer || !question) return;
+    if (selectedAnswer || !question || !question.correctAnswer) return;
 
     setSelectedAnswer(answer.id);
     const correct = answer.id === question.correctAnswer.id;
@@ -231,40 +231,44 @@ const TileEvent: React.FC<TileEventProps> = ({
                   </div>
 
                   {/* Question Section */}
-                  {requiresQuestion && !showResult && (
-                    <div className="space-y-4">
-                      {/* Chinese Character */}
-                      <motion.div
-                        className="text-center mb-6"
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ type: "spring", stiffness: 200 }}
-                      >
-                        <div className="inline-flex items-center gap-4 bg-gradient-to-r from-red-50 to-orange-50 rounded-2xl p-6 border-2 border-red-200">
-                          <div className="text-6xl sm:text-7xl font-chinese">
-                            {question.word.chinese}
+                  {requiresQuestion &&
+                    !showResult &&
+                    question &&
+                    question.word && (
+                      <div className="space-y-4">
+                        {/* Chinese Character */}
+                        <motion.div
+                          className="text-center mb-6"
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ type: "spring", stiffness: 200 }}
+                        >
+                          <div className="inline-flex items-center gap-4 bg-gradient-to-r from-red-50 to-orange-50 rounded-2xl p-6 border-2 border-red-200">
+                            <div className="text-6xl sm:text-7xl font-chinese">
+                              {question.word.chinese}
+                            </div>
+                            {playWord && soundEnabled && (
+                              <button
+                                onClick={() => playWord(question.word)}
+                                className="p-3 bg-white rounded-full shadow-md hover:shadow-lg transition-shadow active:scale-95"
+                              >
+                                <Volume2 className="w-6 h-6 text-red-600" />
+                              </button>
+                            )}
                           </div>
-                          {playWord && soundEnabled && (
-                            <button
-                              onClick={() => playWord(question.word)}
-                              className="p-3 bg-white rounded-full shadow-md hover:shadow-lg transition-shadow active:scale-95"
-                            >
-                              <Volume2 className="w-6 h-6 text-red-600" />
-                            </button>
-                          )}
-                        </div>
-                        <p className="font-thai text-gray-600 mt-2">
-                          เลือกคำตอบที่ถูกต้อง
-                        </p>
-                      </motion.div>
+                          <p className="font-thai text-gray-600 mt-2">
+                            เลือกคำตอบที่ถูกต้อง
+                          </p>
+                        </motion.div>
 
-                      {/* Answer Options */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {question.options.map((option, index) => (
-                          <motion.button
-                            key={option.id}
-                            onClick={() => handleAnswerSelect(option)}
-                            className={`
+                        {/* Answer Options */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          {question.options &&
+                            question.options.map((option, index) => (
+                              <motion.button
+                                key={option.id}
+                                onClick={() => handleAnswerSelect(option)}
+                                className={`
                               p-4 rounded-xl border-2 transition-all duration-300
                               ${
                                 selectedAnswer === option.id
@@ -272,27 +276,27 @@ const TileEvent: React.FC<TileEventProps> = ({
                                   : "border-gray-200 bg-white hover:border-blue-300 hover:shadow-md"
                               }
                             `}
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.1 }}
-                            disabled={selectedAnswer !== null}
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                          >
-                            <div className="text-lg font-thai font-semibold text-gray-800">
-                              {option.thai}
-                            </div>
-                            <div className="text-sm text-gray-600 mt-1">
-                              {option.pinyin}
-                            </div>
-                          </motion.button>
-                        ))}
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: index * 0.1 }}
+                                disabled={selectedAnswer !== null}
+                                whileHover={{ scale: 1.02 }}
+                                whileTap={{ scale: 0.98 }}
+                              >
+                                <div className="text-lg font-thai font-semibold text-gray-800">
+                                  {option.thai}
+                                </div>
+                                <div className="text-sm text-gray-600 mt-1">
+                                  {option.pinyin}
+                                </div>
+                              </motion.button>
+                            ))}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
 
                   {/* Result Section */}
-                  {showResult && question && (
+                  {showResult && question && question.correctAnswer && (
                     <motion.div
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}

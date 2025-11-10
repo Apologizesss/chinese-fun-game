@@ -45,9 +45,7 @@ const BoardGameScreen: React.FC<BoardGameScreenProps> = ({
   soundEnabled,
   onToggleSound,
 }) => {
-  const [tiles] = useState<BoardTile[]>(
-    getBoardTilesByDifficulty(difficulty)
-  );
+  const [tiles] = useState<BoardTile[]>(getBoardTilesByDifficulty(difficulty));
   const [gameState, setGameState] = useState<BoardGameState>({
     currentTile: 0,
     totalTiles: tiles.length,
@@ -71,16 +69,25 @@ const BoardGameScreen: React.FC<BoardGameScreenProps> = ({
   const [turnsUsed, setTurnsUsed] = useState(0);
 
   // Generate a random question
-  const generateQuestion = (): Question => {
-    const words = getRandomWords(4);
-    const correctWord = words[0];
-    return {
-      id: `q-${Date.now()}`,
-      word: correctWord,
-      options: words,
-      correctAnswer: correctWord,
-      startTime: Date.now(),
-    };
+  const generateQuestion = (): Question | null => {
+    try {
+      const words = getRandomWords(4);
+      if (!words || words.length < 4) {
+        console.error("Not enough words to generate question");
+        return null;
+      }
+      const correctWord = words[0];
+      return {
+        id: `q-${Date.now()}`,
+        word: correctWord,
+        options: words,
+        correctAnswer: correctWord,
+        startTime: Date.now(),
+      };
+    } catch (error) {
+      console.error("Error generating question:", error);
+      return null;
+    }
   };
 
   // Handle dice roll
@@ -132,7 +139,7 @@ const BoardGameScreen: React.FC<BoardGameScreenProps> = ({
 
     const newPosition = Math.min(
       gameState.currentTile + steps,
-      tiles.length - 1
+      tiles.length - 1,
     );
 
     // Animate movement step by step
@@ -150,7 +157,10 @@ const BoardGameScreen: React.FC<BoardGameScreenProps> = ({
           ...prev,
           isMoving: false,
         }));
-        handleLandOnTile(newPosition);
+        // Use setTimeout to ensure state is updated before handling tile
+        setTimeout(() => {
+          handleLandOnTile(newPosition);
+        }, 100);
       }
     }, 300);
 
@@ -159,7 +169,19 @@ const BoardGameScreen: React.FC<BoardGameScreenProps> = ({
 
   // Handle landing on a tile
   const handleLandOnTile = (tileIndex: number) => {
+    if (!tiles || tileIndex >= tiles.length || tileIndex < 0) {
+      console.error("Invalid tile index:", tileIndex);
+      setGameState((prev) => ({ ...prev, canRoll: true }));
+      return;
+    }
+
     const tile = tiles[tileIndex];
+    if (!tile) {
+      console.error("Tile not found at index:", tileIndex);
+      setGameState((prev) => ({ ...prev, canRoll: true }));
+      return;
+    }
+
     setCurrentTile(tile);
 
     // Check if finished
@@ -173,8 +195,17 @@ const BoardGameScreen: React.FC<BoardGameScreenProps> = ({
       if (tile.effect.requiresQuestion) {
         // Generate question for this tile
         const question = generateQuestion();
-        setCurrentQuestion(question);
-        setShowTileEvent(true);
+        if (question) {
+          setCurrentQuestion(question);
+          setShowTileEvent(true);
+        } else {
+          // Failed to generate question, just show tile event
+          console.warn(
+            "Failed to generate question, showing tile event without question",
+          );
+          setCurrentQuestion(null);
+          setShowTileEvent(true);
+        }
       } else {
         // Show tile event without question
         setCurrentQuestion(null);
@@ -230,7 +261,11 @@ const BoardGameScreen: React.FC<BoardGameScreenProps> = ({
 
   // Handle continuing after tile event
   const handleContinueFromEvent = () => {
-    if (!currentTile) return;
+    if (!currentTile) {
+      setShowTileEvent(false);
+      setGameState((prev) => ({ ...prev, canRoll: true }));
+      return;
+    }
 
     const effect = currentTile.effect;
 
@@ -239,10 +274,7 @@ const BoardGameScreen: React.FC<BoardGameScreenProps> = ({
       if (effect.type === "move") {
         const newPos = Math.max(
           0,
-          Math.min(
-            gameState.currentTile + effect.value,
-            tiles.length - 1
-          )
+          Math.min(gameState.currentTile + effect.value, tiles.length - 1),
         );
         setGameState((prev) => ({
           ...prev,
@@ -573,9 +605,7 @@ const BoardGameScreen: React.FC<BoardGameScreenProps> = ({
               <h1 className="font-chinese text-6xl sm:text-7xl text-gold-300 mb-4 drop-shadow-lg">
                 完成！
               </h1>
-              <p className="font-thai text-4xl text-white mb-2">
-                ยินดีด้วย!
-              </p>
+              <p className="font-thai text-4xl text-white mb-2">ยินดีด้วย!</p>
               <p className="font-display text-2xl text-white/80">
                 You reached the Great Wall!
               </p>

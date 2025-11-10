@@ -4,6 +4,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import ErrorBoundary from "./components/ErrorBoundary";
 import HomeScreen from "./components/Screens/HomeScreen";
 import ModeSelectScreen from "./components/Screens/ModeSelectScreen";
 import LevelSelectScreen from "./components/Screens/LevelSelectScreen";
@@ -259,166 +260,151 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="app min-h-screen w-full overflow-x-hidden bg-gray-100">
-      <AnimatePresence mode="wait">
-        {currentScreen === "home" && (
-          <motion.div
-            key="home"
-            variants={pageVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-          >
-            <HomeScreen
-              onStartGame={() => changeScreen("modeSelect")}
-              onShowLevelSelect={() => changeScreen("modeSelect")}
-              onShowHighScore={() => changeScreen("highScore")}
-              onShowHowToPlay={() => changeScreen("howToPlay")}
-              soundEnabled={audio.soundEnabled}
-              onToggleSound={handleToggleSound}
-            />
-          </motion.div>
-        )}
+    <ErrorBoundary>
+      <div className="app min-h-screen w-full overflow-x-hidden bg-gray-100">
+        <AnimatePresence mode="wait">
+          {currentScreen === "home" && (
+            <motion.div
+              key="home"
+              variants={pageVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+            >
+              <HomeScreen
+                onStartGame={() => changeScreen("modeSelect")}
+                onShowLevelSelect={() => changeScreen("modeSelect")}
+                onShowHighScore={() => changeScreen("highScore")}
+                onShowHowToPlay={() => changeScreen("howToPlay")}
+                soundEnabled={audio.soundEnabled}
+                onToggleSound={handleToggleSound}
+              />
+            </motion.div>
+          )}
 
-        {currentScreen === "modeSelect" && (
-          <motion.div
-            key="modeSelect"
-            variants={pageVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-          >
-            <ModeSelectScreen
-              onSelectMode={handleSelectMode}
-              onBack={() => changeScreen("home")}
-            />
-          </motion.div>
-        )}
+          {currentScreen === "modeSelect" && (
+            <motion.div
+              key="modeSelect"
+              variants={pageVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+            >
+              <ModeSelectScreen
+                onSelectMode={handleSelectMode}
+                onBack={() => changeScreen("home")}
+              />
+            </motion.div>
+          )}
 
-        {currentScreen === "levelSelect" && (
-          <motion.div
-            key="levelSelect"
-            variants={pageVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-          >
-            <LevelSelectScreen
-              onSelectLevel={handleStartGame}
-              onBack={() => changeScreen("modeSelect")}
-              gameMode={selectedMode}
-            />
-          </motion.div>
-        )}
+          {currentScreen === "levelSelect" && (
+            <motion.div
+              key="levelSelect"
+              variants={pageVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+            >
+              <LevelSelectScreen
+                onSelectLevel={handleStartGame}
+                onBack={() => changeScreen("modeSelect")}
+                gameMode={selectedMode}
+              />
+            </motion.div>
+          )}
 
-        {currentScreen === "game" && (
-          <motion.div
-            key="game"
-            variants={pageVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-          >
-            <GameScreen
-              gameState={gameState}
-              currentQuestion={currentQuestion}
-              timeRemaining={timer.timeRemaining}
-              isWarning={timer.isWarning}
-              progress={getProgress()}
-              onAnswer={handleAnswerQuestion}
-              onPause={handlePauseGame}
-              onResume={handleResumeGame}
-              onQuit={handleGoHome}
-              playWord={audio.playWord}
-              soundEnabled={audio.soundEnabled}
-            />
-          </motion.div>
-        )}
+          {currentScreen === "game" && (
+            <motion.div
+              key="game"
+              variants={pageVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+            >
+              <GameScreen
+                gameState={gameState}
+                currentQuestion={currentQuestion}
+                timeRemaining={timer.timeRemaining}
+                isWarning={timer.isWarning}
+                progress={getProgress()}
+                onAnswer={handleAnswerQuestion}
+                onPause={handlePauseGame}
+                onResume={handleResumeGame}
+                onQuit={handleGoHome}
+                playWord={audio.playWord}
+                soundEnabled={audio.soundEnabled}
+              />
+            </motion.div>
+          )}
 
-        {currentScreen === "boardGame" && (
-          <motion.div
-            key="boardGame"
-            variants={pageVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-          >
-            <BoardGameScreen
-              difficulty={selectedDifficulty}
-              onQuit={handleGoHome}
-              onComplete={handleBoardGameComplete}
-              playWord={audio.playWord}
-              soundEnabled={audio.soundEnabled}
-              onToggleSound={handleToggleSound}
-            />
-          </motion.div>
-        )}
+          {currentScreen === "boardGame" && (
+            <motion.div
+              key="boardGame"
+              variants={pageVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+            >
+              <BoardGameScreen
+                difficulty={selectedDifficulty}
+                onQuit={handleGoHome}
+                onComplete={handleBoardGameComplete}
+                playWord={audio.playWord}
+                soundEnabled={audio.soundEnabled}
+                onToggleSound={handleToggleSound}
+              />
+            </motion.div>
+          )}
 
-        {currentScreen === "result" && (
-          <motion.div
-            key="result"
-            variants={pageVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-          >
-            <ResultScreen
-              result={boardGameResult || getResult()}
-              onPlayAgain={handlePlayAgain}
-              onHome={handleGoHome}
-              onShare={() => {
-                // Implement share functionality
-                console.log("Share result");
-              }}
-            />
-          </motion.div>
-        )}
+          {currentScreen === "result" && (
+            <motion.div
+              key="result"
+              variants={pageVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+            >
+              <ResultScreen
+                result={boardGameResult || getResult()}
+                onPlayAgain={handlePlayAgain}
+                onHome={handleGoHome}
+                onShare={() => {
+                  // Implement share functionality
+                  console.log("Share result");
+                }}
+              />
+            </motion.div>
+          )}
 
-        {currentScreen === "highScore" && (
-          <motion.div
-            key="highScore"
-            variants={pageVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-          >
-            <HighScoreScreen onBack={() => changeScreen("home")} />
-          </motion.div>
-        )}
+          {currentScreen === "highScore" && (
+            <motion.div
+              key="highScore"
+              variants={pageVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+            >
+              <HighScoreScreen onBack={() => changeScreen("home")} />
+            </motion.div>
+          )}
 
-        {currentScreen === "howToPlay" && (
-          <motion.div
-            key="howToPlay"
-            variants={pageVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-          >
-            <HowToPlayScreen
-              onBack={() => changeScreen("home")}
-              onStartGame={() => changeScreen("levelSelect")}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Global Loading Overlay (if needed) */}
-      {/* <AnimatePresence>
-        {isLoading && (
-          <motion.div
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <div className="bg-white rounded-2xl p-8 shadow-2xl">
-              <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-chinese-red mx-auto"></div>
-              <p className="font-thai text-chinese-red mt-4 text-xl">กำลังโหลด...</p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence> */}
-    </div>
+          {currentScreen === "howToPlay" && (
+            <motion.div
+              key="howToPlay"
+              variants={pageVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+            >
+              <HowToPlayScreen
+                onBack={() => changeScreen("home")}
+                onStartGame={() => changeScreen("levelSelect")}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </ErrorBoundary>
   );
 };
 
