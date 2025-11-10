@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="th">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+        />
+
+        <!-- Primary Meta Tags -->
+        <title>Chinese Fun Game - เกมเรียนภาษาจีนสนุกๆ</title>
+        <meta name="title" content="Chinese Fun Game - เกมเรียนภาษาจีนสนุกๆ" />
+        <meta
+            name="description"
+            content="เกมเรียนรู้ภาษาจีนที่สนุกและเหมาะกับทุกวัย เรียนรู้คำศัพท์พื้นฐาน ตัวเลข สี สัตว์ และอื่นๆ อีกมากมาย พร้อมระบบเสียงภาษาจีนแท้"
+        />
+        <meta
+            name="keywords"
+            content="เรียนภาษาจีน, Chinese learning game, 学中文, เกมภาษาจีน, เรียนจีนออนไลน์"
+        />
+        <meta name="author" content="Chinese Fun Game Team" />
+
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website" />
+        <meta
+            property="og:url"
+            content="https://chinese-fun-game.vercel.app/"
+        />
+        <meta
+            property="og:title"
+            content="Chinese Fun Game - เกมเรียนภาษาจีนสนุกๆ"
+        />
+        <meta
+            property="og:description"
+            content="เกมเรียนรู้ภาษาจีนที่สนุกและเหมาะกับทุกวัย"
+        />
+        <meta property="og:image" content="/og-image.png" />
+
+        <!-- Twitter -->
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta
+            property="twitter:url"
+            content="https://chinese-fun-game.vercel.app/"
+        />
+        <meta
+            property="twitter:title"
+            content="Chinese Fun Game - เกมเรียนภาษาจีนสนุกๆ"
+        />
+        <meta
+            property="twitter:description"
+            content="เกมเรียนรู้ภาษาจีนที่สนุกและเหมาะกับทุกวัย"
+        />
+        <meta property="twitter:image" content="/og-image.png" />
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+        <!-- Theme Color for Mobile -->
+        <meta name="theme-color" content="#C8102E" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta
+            name="apple-mobile-web-app-status-bar-style"
+            content="black-translucent"
+        />
+
+        <!-- Prevent iOS text size adjustment -->
+        <meta name="format-detection" content="telephone=no" />
+
+        <!-- Preconnect to Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+        <!-- Google Fonts -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800;900&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Inline Critical CSS for Fast Paint -->
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html {
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+                -webkit-tap-highlight-color: transparent;
+            }
+
+            body {
+                font-family:
+                    "Noto Sans Thai",
+                    "Noto Sans SC",
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI",
+                    "Roboto",
+                    "Oxygen",
+                    "Ubuntu",
+                    "Cantarell",
+                    "Fira Sans",
+                    "Droid Sans",
+                    "Helvetica Neue",
+                    sans-serif;
+                background-color: #f9fafb;
+                overflow-x: hidden;
+                touch-action: manipulation;
+                overscroll-behavior-y: contain;
+            }
+
+            #root {
+                min-height: 100vh;
+                width: 100%;
+            }
+
+            /* Loading Animation */
+            .loading-screen {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, #c8102e 0%, #8b0000 100%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+                transition: opacity 0.3s ease-out;
+            }
+
+            .loading-screen.hidden {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            .loading-dragon {
+                font-size: 6rem;
+                animation: bounce 1s infinite;
+            }
+
+            .loading-text {
+                font-size: 1.5rem;
+                color: white;
+                margin-top: 1rem;
+                font-weight: 600;
+            }
+
+            .loading-spinner {
+                width: 50px;
+                height: 50px;
+                border: 4px solid rgba(255, 215, 0, 0.3);
+                border-top-color: #ffd700;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+                margin-top: 2rem;
+            }
+
+            @keyframes bounce {
+                0%,
+                100% {
+                    transform: translateY(0);
+                }
+                50% {
+                    transform: translateY(-20px);
+                }
+            }
+
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* Prevent zoom on input focus (iOS) */
+            input,
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+
+            /* Disable pull-to-refresh */
+            body {
+                overscroll-behavior-y: contain;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loading-dragon">🐉</div>
+            <div class="loading-text">Chinese Fun Game</div>
+            <div
+                class="loading-text"
+                style="font-size: 1.2rem; margin-top: 0.5rem"
+            >
+                学中文游戏
+            </div>
+            <div class="loading-spinner"></div>
+        </div>
+
+        <!-- App Root -->
+        <div id="root"></div>
+
+        <!-- Loading Script -->
+        <script>
+            // Hide loading screen once content is ready
+            window.addEventListener("load", function () {
+                setTimeout(function () {
+                    const loadingScreen =
+                        document.getElementById("loading-screen");
+                    if (loadingScreen) {
+                        loadingScreen.classList.add("hidden");
+                        setTimeout(function () {
+                            loadingScreen.style.display = "none";
+                        }, 300);
+                    }
+                }, 500);
+            });
+
+            // Prevent accidental zoom on double-tap (iOS)
+            let lastTouchEnd = 0;
+            document.addEventListener(
+                "touchend",
+                function (event) {
+                    const now = Date.now();
+                    if (now - lastTouchEnd <= 300) {
+                        event.preventDefault();
+                    }
+                    lastTouchEnd = now;
+                },
+                false,
+            );
+
+            // Disable pinch zoom
+            document.addEventListener("gesturestart", function (e) {
+                e.preventDefault();
+            });
+
+            // Service Worker Registration (optional - for PWA)
+            if ("serviceWorker" in navigator) {
+                window.addEventListener("load", function () {
+                    // Uncomment to enable PWA features
+                    // navigator.serviceWorker.register('/sw.js');
+                });
+            }
+        </script>
+
+        <!-- Main App Script -->
+        <script type="module" src="/src/main.tsx"></script>
+
+        <!-- Analytics (Add your tracking code here) -->
+        <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR-GA-ID"></script> -->
+    </body>
+</html>
