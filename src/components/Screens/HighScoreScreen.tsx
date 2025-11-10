@@ -2,11 +2,24 @@
 // หน้าจอคะแนนสูงสุด - High Score Leaderboard Screen
 // Mobile-First High Score Screen with Statistics
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, Trophy, Star, Calendar, Target, TrendingUp, Award, Trash2 } from 'lucide-react';
-import Button from '../UI/Button';
-import { getHighScores, clearHighScores, getGameStatistics } from '../../utils/localStorage';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ChevronLeft,
+  Trophy,
+  Star,
+  Calendar,
+  Target,
+  TrendingUp,
+  Award,
+  Trash2,
+} from "lucide-react";
+import Button from "../UI/Button";
+import {
+  getHighScores,
+  clearHighScores,
+  getGameStatistics,
+} from "../../utils/localStorage";
 
 interface HighScoreScreenProps {
   onBack: () => void;
@@ -27,10 +40,10 @@ const HighScoreScreen: React.FC<HighScoreScreenProps> = ({ onBack }) => {
   // Format date
   const formatDate = (timestamp: number) => {
     const date = new Date(timestamp);
-    return date.toLocaleDateString('th-TH', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
+    return date.toLocaleDateString("th-TH", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
     });
   };
 
@@ -38,13 +51,13 @@ const HighScoreScreen: React.FC<HighScoreScreenProps> = ({ onBack }) => {
   const getRankColor = (index: number) => {
     switch (index) {
       case 0:
-        return 'from-yellow-400 to-yellow-600'; // Gold
+        return "from-yellow-400 to-yellow-600"; // Gold
       case 1:
-        return 'from-gray-300 to-gray-500'; // Silver
+        return "from-gray-300 to-gray-500"; // Silver
       case 2:
-        return 'from-orange-400 to-orange-600'; // Bronze
+        return "from-orange-400 to-orange-600"; // Bronze
       default:
-        return 'from-blue-400 to-blue-600';
+        return "from-blue-400 to-blue-600";
     }
   };
 
@@ -52,18 +65,29 @@ const HighScoreScreen: React.FC<HighScoreScreenProps> = ({ onBack }) => {
   const getRankIcon = (index: number) => {
     switch (index) {
       case 0:
-        return '🥇';
+        return "🥇";
       case 1:
-        return '🥈';
+        return "🥈";
       case 2:
-        return '🥉';
+        return "🥉";
       default:
         return `#${index + 1}`;
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-red-500 relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Chinatown Background Image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url(/images/chinatown-bg.jpg)",
+        }}
+      />
+
+      {/* Overlay for better UI visibility */}
+      <div className="absolute inset-0 bg-gradient-to-b from-purple-900/60 via-pink-900/60 to-red-900/60 backdrop-blur-[0.5px]"></div>
+
       {/* Background Decorations */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div className="absolute top-20 left-10 w-40 h-40 border-4 border-gold-300 rounded-full animate-pulse-slow"></div>
@@ -110,28 +134,36 @@ const HighScoreScreen: React.FC<HighScoreScreenProps> = ({ onBack }) => {
           {/* Total Games */}
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20">
             <div className="text-3xl mb-2">🎮</div>
-            <div className="text-2xl font-bold text-white">{stats.totalGamesPlayed}</div>
+            <div className="text-2xl font-bold text-white">
+              {stats.totalGamesPlayed}
+            </div>
             <p className="text-sm font-thai text-white/80">เกมทั้งหมด</p>
           </div>
 
           {/* Highest Score */}
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20">
             <div className="text-3xl mb-2">🏆</div>
-            <div className="text-2xl font-bold text-gold-300">{stats.highestScore}</div>
+            <div className="text-2xl font-bold text-gold-300">
+              {stats.highestScore}
+            </div>
             <p className="text-sm font-thai text-white/80">คะแนนสูงสุด</p>
           </div>
 
           {/* Accuracy */}
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20">
             <div className="text-3xl mb-2">🎯</div>
-            <div className="text-2xl font-bold text-green-300">{stats.accuracy}%</div>
+            <div className="text-2xl font-bold text-green-300">
+              {stats.accuracy}%
+            </div>
             <p className="text-sm font-thai text-white/80">ความแม่นยำ</p>
           </div>
 
           {/* Words Learned */}
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20">
             <div className="text-3xl mb-2">📚</div>
-            <div className="text-2xl font-bold text-blue-300">{stats.wordsLearned}</div>
+            <div className="text-2xl font-bold text-blue-300">
+              {stats.wordsLearned}
+            </div>
             <p className="text-sm font-thai text-white/80">คำที่เรียน</p>
           </div>
         </motion.div>
@@ -173,11 +205,13 @@ const HighScoreScreen: React.FC<HighScoreScreenProps> = ({ onBack }) => {
                   >
                     <div className="flex items-center gap-4">
                       {/* Rank Badge */}
-                      <div className={`
+                      <div
+                        className={`
                         w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center
                         bg-gradient-to-br ${getRankColor(index)} text-white font-bold text-xl sm:text-2xl
                         shadow-lg flex-shrink-0
-                      `}>
+                      `}
+                      >
                         {getRankIcon(index)}
                       </div>
 
@@ -189,7 +223,10 @@ const HighScoreScreen: React.FC<HighScoreScreenProps> = ({ onBack }) => {
                           </div>
                           <div className="flex gap-1">
                             {[...Array(score.stars)].map((_, i) => (
-                              <Star key={i} className="w-5 h-5 text-gold-400 fill-gold-400" />
+                              <Star
+                                key={i}
+                                className="w-5 h-5 text-gold-400 fill-gold-400"
+                              />
                             ))}
                           </div>
                         </div>
@@ -197,7 +234,9 @@ const HighScoreScreen: React.FC<HighScoreScreenProps> = ({ onBack }) => {
                         <div className="flex items-center gap-4 text-sm text-gray-600">
                           <div className="flex items-center gap-1">
                             <Award className="w-4 h-4" />
-                            <span className="font-thai">ด่าน {score.level}</span>
+                            <span className="font-thai">
+                              ด่าน {score.level}
+                            </span>
                           </div>
                           <div className="flex items-center gap-1">
                             <Target className="w-4 h-4" />
@@ -205,7 +244,9 @@ const HighScoreScreen: React.FC<HighScoreScreenProps> = ({ onBack }) => {
                           </div>
                           <div className="flex items-center gap-1">
                             <Calendar className="w-4 h-4" />
-                            <span className="font-thai truncate">{formatDate(score.date)}</span>
+                            <span className="font-thai truncate">
+                              {formatDate(score.date)}
+                            </span>
                           </div>
                         </div>
                       </div>
@@ -220,8 +261,12 @@ const HighScoreScreen: React.FC<HighScoreScreenProps> = ({ onBack }) => {
                 animate={{ opacity: 1 }}
               >
                 <div className="text-6xl mb-4">🏆</div>
-                <p className="font-thai text-xl text-gray-600 mb-2">ยังไม่มีคะแนน</p>
-                <p className="font-thai text-gray-500">เริ่มเล่นเพื่อสร้างสถิติของคุณ!</p>
+                <p className="font-thai text-xl text-gray-600 mb-2">
+                  ยังไม่มีคะแนน
+                </p>
+                <p className="font-thai text-gray-500">
+                  เริ่มเล่นเพื่อสร้างสถิติของคุณ!
+                </p>
               </motion.div>
             )}
           </div>
@@ -239,7 +284,9 @@ const HighScoreScreen: React.FC<HighScoreScreenProps> = ({ onBack }) => {
               <div className="flex items-center justify-center gap-4">
                 <div className="text-5xl">🔥</div>
                 <div className="text-center">
-                  <div className="text-4xl font-bold text-white">{stats.dailyStreak}</div>
+                  <div className="text-4xl font-bold text-white">
+                    {stats.dailyStreak}
+                  </div>
                   <p className="font-thai text-white text-lg">วันติดต่อกัน</p>
                 </div>
                 <div className="text-5xl">🔥</div>
@@ -294,7 +341,11 @@ const HighScoreScreen: React.FC<HighScoreScreenProps> = ({ onBack }) => {
                 <Button variant="danger" fullWidth onClick={handleClearScores}>
                   <span className="font-thai">🗑️ ลบคะแนนทั้งหมด</span>
                 </Button>
-                <Button variant="outline" fullWidth onClick={() => setShowConfirmClear(false)}>
+                <Button
+                  variant="outline"
+                  fullWidth
+                  onClick={() => setShowConfirmClear(false)}
+                >
                   <span className="font-thai">ยกเลิก</span>
                 </Button>
               </div>

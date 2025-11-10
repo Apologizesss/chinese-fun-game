@@ -1,18 +1,31 @@
 // HowToPlayScreen.tsx
-// หน้าจอวิธีเล่น - How to Play Instructions Screen
-// Mobile-First Tutorial Screen with Game Rules and Tips
+// หน้าจอวิธีเล่น - How to Play Instructions
+// Mobile-First Tutorial Screen
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ChevronLeft, Play, Trophy, Heart, Clock, Zap, Target, Star, Award } from 'lucide-react';
-import Button from '../UI/Button';
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  ChevronLeft,
+  Volume2,
+  Trophy,
+  Heart,
+  Clock,
+  Zap,
+  Target,
+  Star,
+  Award,
+} from "lucide-react";
+import Button from "../UI/Button";
 
 interface HowToPlayScreenProps {
   onBack: () => void;
   onStartGame: () => void;
 }
 
-const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({ onBack, onStartGame }) => {
+const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({
+  onBack,
+  onStartGame,
+}) => {
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -35,61 +48,101 @@ const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({ onBack, onStartGame }
 
   const sections = [
     {
-      icon: '🎯',
-      title: 'เป้าหมาย',
-      titleEn: 'Goal',
-      description: 'ตอบคำถามให้ถูกต้องให้มากที่สุดภายใน 60 วินาที',
-      descriptionEn: 'Answer as many questions correctly as possible within 60 seconds',
-      color: 'from-blue-400 to-blue-600',
+      icon: "🎯",
+      title: "เป้าหมาย",
+      titleEn: "Goal",
+      description: "ตอบคำถามให้ถูกต้องให้มากที่สุดภายใน 60 วินาที",
+      descriptionEn:
+        "Answer as many questions correctly as possible within 60 seconds",
+      color: "from-blue-400 to-blue-600",
     },
     {
-      icon: '💯',
-      title: 'คะแนน',
-      titleEn: 'Scoring',
-      description: 'รับคะแนนจากการตอบถูก พร้อมโบนัสพิเศษ',
-      descriptionEn: 'Earn points for correct answers with special bonuses',
-      color: 'from-green-400 to-green-600',
+      icon: "💯",
+      title: "คะแนน",
+      titleEn: "Scoring",
+      description: "รับคะแนนจากการตอบถูก พร้อมโบนัสพิเศษ",
+      descriptionEn: "Earn points for correct answers with special bonuses",
+      color: "from-green-400 to-green-600",
       details: [
-        { icon: '✅', text: 'ตอบถูก = +10 คะแนน', en: 'Correct answer = +10 points' },
-        { icon: '⚡', text: 'ตอบเร็ว (<5 วินาที) = +5 โบนัส', en: 'Quick answer (<5s) = +5 bonus' },
-        { icon: '❌', text: 'ตอบผิด = -3 คะแนน', en: 'Wrong answer = -3 points' },
-        { icon: '🔥', text: 'คอมโบ 3 ข้อ = คะแนน x2', en: '3 combo = points x2' },
-        { icon: '⏰', text: 'โบนัสเวลา = วินาทีที่เหลือ x 0.5', en: 'Time bonus = remaining seconds x 0.5' },
+        {
+          icon: "✅",
+          text: "ตอบถูก = +10 คะแนน",
+          en: "Correct answer = +10 points",
+        },
+        {
+          icon: "⚡",
+          text: "ตอบเร็ว (<5 วินาที) = +5 โบนัส",
+          en: "Quick answer (<5s) = +5 bonus",
+        },
+        {
+          icon: "❌",
+          text: "ตอบผิด = -3 คะแนน",
+          en: "Wrong answer = -3 points",
+        },
+        {
+          icon: "🔥",
+          text: "คอมโบ 3 ข้อ = คะแนน x2",
+          en: "3 combo = points x2",
+        },
+        {
+          icon: "⏰",
+          text: "โบนัสเวลา = วินาทีที่เหลือ x 0.5",
+          en: "Time bonus = remaining seconds x 0.5",
+        },
       ],
     },
     {
-      icon: '❤️',
-      title: 'ชีวิต',
-      titleEn: 'Lives',
-      description: 'มี 3 หัวใจ - ตอบผิด 1 ครั้ง เสียหัวใจ 1 ดวง',
-      descriptionEn: 'You have 3 hearts - lose 1 heart for each wrong answer',
-      color: 'from-red-400 to-red-600',
+      icon: "❤️",
+      title: "ชีวิต",
+      titleEn: "Lives",
+      description: "มี 3 หัวใจ - ตอบผิด 1 ครั้ง เสียหัวใจ 1 ดวง",
+      descriptionEn: "You have 3 hearts - lose 1 heart for each wrong answer",
+      color: "from-red-400 to-red-600",
     },
     {
-      icon: '⭐',
-      title: 'ดาว',
-      titleEn: 'Stars',
-      description: 'รับดาวตามความสำเร็จ',
-      descriptionEn: 'Earn stars based on performance',
-      color: 'from-yellow-400 to-yellow-600',
+      icon: "⭐",
+      title: "ดาว",
+      titleEn: "Stars",
+      description: "รับดาวตามความสำเร็จ",
+      descriptionEn: "Earn stars based on performance",
+      color: "from-yellow-400 to-yellow-600",
       details: [
-        { icon: '⭐', text: '1 ดาว = 0-59% คะแนน', en: '1 star = 0-59% score' },
-        { icon: '⭐⭐', text: '2 ดาว = 60-84% คะแนน', en: '2 stars = 60-84% score' },
-        { icon: '⭐⭐⭐', text: '3 ดาว = 85-100% คะแนน', en: '3 stars = 85-100% score' },
+        { icon: "⭐", text: "1 ดาว = 0-59% คะแนน", en: "1 star = 0-59% score" },
+        {
+          icon: "⭐⭐",
+          text: "2 ดาว = 60-84% คะแนน",
+          en: "2 stars = 60-84% score",
+        },
+        {
+          icon: "⭐⭐⭐",
+          text: "3 ดาว = 85-100% คะแนน",
+          en: "3 stars = 85-100% score",
+        },
       ],
     },
     {
-      icon: '🔓',
-      title: 'ปลดล็อคด่าน',
-      titleEn: 'Unlock Levels',
-      description: 'ผ่านด่านด้วย 2 ดาวขึ้นไปเพื่อปลดล็อคด่านถัดไป',
-      descriptionEn: 'Get 2+ stars to unlock the next level',
-      color: 'from-purple-400 to-purple-600',
+      icon: "🔓",
+      title: "ปลดล็อคด่าน",
+      titleEn: "Unlock Levels",
+      description: "ผ่านด่านด้วย 2 ดาวขึ้นไปเพื่อปลดล็อคด่านถัดไป",
+      descriptionEn: "Get 2+ stars to unlock the next level",
+      color: "from-purple-400 to-purple-600",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Chinatown Background Image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url(/images/chinatown-bg.jpg)",
+        }}
+      />
+
+      {/* Overlay for better UI visibility */}
+      <div className="absolute inset-0 bg-gradient-to-b from-indigo-900/60 via-purple-900/60 to-pink-900/60 backdrop-blur-[0.5px]"></div>
+
       {/* Background Decorations */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div className="absolute top-20 left-10 w-40 h-40 border-4 border-white rounded-full animate-pulse-slow"></div>
@@ -149,7 +202,9 @@ const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({ onBack, onStartGame }
                     <h3 className="font-thai text-2xl sm:text-3xl font-bold text-white mb-1">
                       {section.title}
                     </h3>
-                    <p className="font-display text-lg text-white/90">{section.titleEn}</p>
+                    <p className="font-display text-lg text-white/90">
+                      {section.titleEn}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -175,12 +230,16 @@ const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({ onBack, onStartGame }
                         transition={{ delay: 0.5 + idx * 0.1 }}
                       >
                         <div className="flex items-center gap-3">
-                          <span className="text-2xl flex-shrink-0">{detail.icon}</span>
+                          <span className="text-2xl flex-shrink-0">
+                            {detail.icon}
+                          </span>
                           <div className="flex-1">
                             <p className="font-thai text-base sm:text-lg font-semibold text-gray-800">
                               {detail.text}
                             </p>
-                            <p className="font-display text-sm text-gray-600">{detail.en}</p>
+                            <p className="font-display text-sm text-gray-600">
+                              {detail.en}
+                            </p>
                           </div>
                         </div>
                       </motion.div>
@@ -192,7 +251,10 @@ const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({ onBack, onStartGame }
           ))}
 
           {/* Tips Section */}
-          <motion.div variants={itemVariants} className="bg-gradient-to-r from-orange-400 to-red-500 rounded-3xl p-6 sm:p-8 shadow-2xl">
+          <motion.div
+            variants={itemVariants}
+            className="bg-gradient-to-r from-orange-400 to-red-500 rounded-3xl p-6 sm:p-8 shadow-2xl"
+          >
             <div className="text-center mb-6">
               <div className="text-6xl mb-3">💡</div>
               <h3 className="font-thai text-2xl sm:text-3xl font-bold text-white mb-2">
@@ -204,7 +266,8 @@ const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({ onBack, onStartGame }
             <div className="space-y-4">
               <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-4">
                 <p className="font-thai text-white text-base sm:text-lg">
-                  🎧 <strong>เปิดเสียง:</strong> ฟังการออกเสียงภาษาจีนเพื่อจดจำได้ดีขึ้น
+                  🎧 <strong>เปิดเสียง:</strong>{" "}
+                  ฟังการออกเสียงภาษาจีนเพื่อจดจำได้ดีขึ้น
                 </p>
                 <p className="font-display text-white/80 text-sm mt-1">
                   Turn on sound to hear Chinese pronunciation
@@ -213,7 +276,8 @@ const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({ onBack, onStartGame }
 
               <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-4">
                 <p className="font-thai text-white text-base sm:text-lg">
-                  ⚡ <strong>ตอบเร็ว:</strong> ตอบภายใน 5 วินาทีเพื่อรับคะแนนโบนัส
+                  ⚡ <strong>ตอบเร็ว:</strong> ตอบภายใน 5
+                  วินาทีเพื่อรับคะแนนโบนัส
                 </p>
                 <p className="font-display text-white/80 text-sm mt-1">
                   Answer within 5 seconds for bonus points
@@ -222,7 +286,8 @@ const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({ onBack, onStartGame }
 
               <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-4">
                 <p className="font-thai text-white text-base sm:text-lg">
-                  🔥 <strong>คอมโบ:</strong> ตอบถูกต่อเนื่อง 3 ข้อเพื่อเพิ่มคะแนน 2 เท่า
+                  🔥 <strong>คอมโบ:</strong> ตอบถูกต่อเนื่อง 3
+                  ข้อเพื่อเพิ่มคะแนน 2 เท่า
                 </p>
                 <p className="font-display text-white/80 text-sm mt-1">
                   Get 3 correct answers in a row for 2x multiplier
@@ -265,7 +330,9 @@ const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({ onBack, onStartGame }
             icon={<Play className="w-6 h-6" />}
             className="shadow-2xl"
           >
-            <span className="font-thai text-xl">🎮 เข้าใจแล้ว เริ่มเล่นเลย!</span>
+            <span className="font-thai text-xl">
+              🎮 เข้าใจแล้ว เริ่มเล่นเลย!
+            </span>
           </Button>
 
           <Button variant="secondary" size="md" fullWidth onClick={onBack}>

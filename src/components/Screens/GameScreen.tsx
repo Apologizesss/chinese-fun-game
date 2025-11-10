@@ -2,11 +2,11 @@
 // หน้าจอเกมหลัก - Main Gameplay Screen
 // Mobile-First Game Screen with Questions and Answers
 
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Volume2, Pause, Play, Home, Clock, Heart } from 'lucide-react';
-import Button from '../UI/Button';
-import { GameState, Question, VocabularyWord } from '../../types/game.types';
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Volume2, Pause, Play, Home, Clock, Heart } from "lucide-react";
+import Button from "../UI/Button";
+import { GameState, Question, VocabularyWord } from "../../types/game.types";
 
 interface GameScreenProps {
   gameState: GameState;
@@ -73,7 +73,18 @@ const GameScreen: React.FC<GameScreenProps> = ({
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500 relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Chinatown Background Image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url(/images/chinatown-bg.jpg)",
+        }}
+      />
+
+      {/* Overlay for better UI visibility */}
+      <div className="absolute inset-0 bg-gradient-to-b from-blue-900/50 via-purple-900/60 to-pink-900/50 backdrop-blur-[0.5px]"></div>
+
       {/* Background Decorations */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div className="absolute top-10 left-10 w-32 h-32 border-4 border-white rounded-full animate-pulse-slow"></div>
@@ -122,7 +133,7 @@ const GameScreen: React.FC<GameScreenProps> = ({
         <div className="flex items-center justify-between px-4 mt-2">
           {/* Timer */}
           <motion.div
-            className={`timer ${isWarning ? 'timer-warning' : 'bg-white text-gray-800'}`}
+            className={`timer ${isWarning ? "timer-warning" : "bg-white text-gray-800"}`}
             animate={isWarning ? { scale: [1, 1.1, 1] } : {}}
             transition={{ repeat: Infinity, duration: 1 }}
           >
@@ -142,8 +153,8 @@ const GameScreen: React.FC<GameScreenProps> = ({
                 <Heart
                   className={`w-8 h-8 ${
                     index < gameState.lives
-                      ? 'text-red-500 fill-red-500'
-                      : 'text-gray-300 fill-gray-300'
+                      ? "text-red-500 fill-red-500"
+                      : "text-gray-300 fill-gray-300"
                   }`}
                 />
               </motion.div>
@@ -162,7 +173,8 @@ const GameScreen: React.FC<GameScreenProps> = ({
             />
           </div>
           <p className="text-center text-white text-sm mt-2 font-thai">
-            คำถามที่ {gameState.currentQuestion + 1} / {gameState.questions.length}
+            คำถามที่ {gameState.currentQuestion + 1} /{" "}
+            {gameState.questions.length}
           </p>
         </div>
       </div>
@@ -188,7 +200,7 @@ const GameScreen: React.FC<GameScreenProps> = ({
               transition={{
                 duration: 2,
                 repeat: Infinity,
-                ease: 'easeInOut',
+                ease: "easeInOut",
               }}
             >
               <div className="text-6xl">🐉</div>
@@ -200,7 +212,7 @@ const GameScreen: React.FC<GameScreenProps> = ({
                 className="chinese-char mb-4"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                transition={{ type: 'spring', stiffness: 200 }}
+                transition={{ type: "spring", stiffness: 200 }}
               >
                 {currentQuestion.word.chinese}
               </motion.div>
@@ -239,7 +251,8 @@ const GameScreen: React.FC<GameScreenProps> = ({
         <div className="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-4">
           {currentQuestion.options.map((option, index) => {
             const isSelected = selectedAnswer === option.id;
-            const isThisCorrect = showFeedback && option.id === currentQuestion.correctAnswer.id;
+            const isThisCorrect =
+              showFeedback && option.id === currentQuestion.correctAnswer.id;
             const isThisWrong = showFeedback && isSelected && !isCorrect;
 
             return (
@@ -249,9 +262,9 @@ const GameScreen: React.FC<GameScreenProps> = ({
                 disabled={selectedAnswer !== null}
                 className={`
                   answer-card transition-all duration-300
-                  ${isThisCorrect ? 'answer-card-correct' : ''}
-                  ${isThisWrong ? 'answer-card-wrong' : ''}
-                  ${selectedAnswer && !isThisCorrect && !isThisWrong ? 'opacity-50' : ''}
+                  ${isThisCorrect ? "answer-card-correct" : ""}
+                  ${isThisWrong ? "answer-card-wrong" : ""}
+                  ${selectedAnswer && !isThisCorrect && !isThisWrong ? "opacity-50" : ""}
                 `}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}

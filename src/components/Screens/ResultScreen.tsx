@@ -1,14 +1,22 @@
 // ResultScreen.tsx
-// หน้าจอแสดงผลลัพธ์ - Game Result Screen
-// Mobile-First Result Screen with Stars, Score, and Vocabulary Review
+// หน้าจอแสดงผลลัพธ์ - Result Screen
+// Shows game results with score, stars, and vocabulary review
 
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Confetti from 'react-confetti';
-import { Star, Trophy, Home, RotateCcw, Share2, Award, Target, Clock } from 'lucide-react';
-import Button from '../UI/Button';
-import { ScoreResult } from '../../types/game.types';
-import { getScoreMessage } from '../../utils/scoreCalculator';
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Confetti from "react-confetti";
+import {
+  Trophy,
+  RotateCcw,
+  Home,
+  Star,
+  Award,
+  Target,
+  Clock,
+} from "lucide-react";
+import Button from "../UI/Button";
+import { GameState } from "../../types/game.types";
+import { getScoreMessage } from "../../utils/scoreCalculator";
 
 interface ResultScreenProps {
   result: ScoreResult;
@@ -30,7 +38,7 @@ const ResultScreen: React.FC<ResultScreenProps> = ({
 
   // Get window size for confetti
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       setWindowSize({
         width: window.innerWidth,
         height: window.innerHeight,
@@ -43,8 +51,8 @@ const ResultScreen: React.FC<ResultScreenProps> = ({
         });
       };
 
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
+      window.addEventListener("resize", handleResize);
+      return () => window.removeEventListener("resize", handleResize);
     }
   }, []);
 
@@ -79,7 +87,8 @@ const ResultScreen: React.FC<ResultScreenProps> = ({
 
   const scoreMessage = getScoreMessage(result.stars);
   const accuracy = Math.round(
-    (result.correctAnswers / (result.correctAnswers + result.wrongAnswers)) * 100
+    (result.correctAnswers / (result.correctAnswers + result.wrongAnswers)) *
+      100,
   );
 
   // Star animation variants
@@ -91,7 +100,7 @@ const ResultScreen: React.FC<ResultScreenProps> = ({
       opacity: 1,
       transition: {
         delay: index * 0.2,
-        type: 'spring',
+        type: "spring",
         stiffness: 200,
         damping: 10,
       },
@@ -99,7 +108,18 @@ const ResultScreen: React.FC<ResultScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-400 via-pink-500 to-red-500 relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Chinatown Background Image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url(/images/chinatown-bg.jpg)",
+        }}
+      />
+
+      {/* Overlay for better UI visibility */}
+      <div className="absolute inset-0 bg-gradient-to-b from-purple-900/60 via-pink-900/60 to-red-900/60 backdrop-blur-[0.5px]"></div>
+
       {/* Confetti */}
       {showConfetti && (
         <Confetti
@@ -157,8 +177,8 @@ const ResultScreen: React.FC<ResultScreenProps> = ({
                   <Star
                     className={`w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 ${
                       star <= result.stars
-                        ? 'text-gold-400 fill-gold-400'
-                        : 'text-gray-300 fill-gray-300'
+                        ? "text-gold-400 fill-gold-400"
+                        : "text-gray-300 fill-gray-300"
                     }`}
                   />
                 </motion.div>
@@ -186,7 +206,7 @@ const ResultScreen: React.FC<ResultScreenProps> = ({
             className="text-center mb-8"
             initial={{ scale: 0.5 }}
             animate={{ scale: 1 }}
-            transition={{ delay: 0.5, type: 'spring' }}
+            transition={{ delay: 0.5, type: "spring" }}
           >
             <div className="score-display text-6xl sm:text-7xl md:text-8xl mb-2">
               {animatedScore}
@@ -268,7 +288,9 @@ const ResultScreen: React.FC<ResultScreenProps> = ({
                 <motion.div
                   key={answer.questionId}
                   className={`vocab-review-item ${
-                    answer.isCorrect ? 'vocab-review-correct' : 'vocab-review-wrong'
+                    answer.isCorrect
+                      ? "vocab-review-correct"
+                      : "vocab-review-wrong"
                   }`}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -288,7 +310,7 @@ const ResultScreen: React.FC<ResultScreenProps> = ({
                     </div>
                   </div>
                   <div className="text-3xl">
-                    {answer.isCorrect ? '✅' : '❌'}
+                    {answer.isCorrect ? "✅" : "❌"}
                   </div>
                 </motion.div>
               ))}
@@ -348,11 +370,11 @@ const ResultScreen: React.FC<ResultScreenProps> = ({
         >
           <p className="font-thai text-white text-lg sm:text-xl">
             {result.stars >= 2
-              ? '🎉 ยอดเยี่ยม! ด่านถัดไปปลดล็อคแล้ว!'
-              : '💪 อย่าท้อ! ลองอีกครั้งเพื่อปลดล็อคด่านถัดไป'}
+              ? "🎉 ยอดเยี่ยม! ด่านถัดไปปลดล็อคแล้ว!"
+              : "💪 อย่าท้อ! ลองอีกครั้งเพื่อปลดล็อคด่านถัดไป"}
           </p>
           <p className="font-chinese text-gold-300 text-2xl mt-2">
-            {result.stars >= 2 ? '太棒了！' : '加油！'}
+            {result.stars >= 2 ? "太棒了！" : "加油！"}
           </p>
         </motion.div>
       </div>

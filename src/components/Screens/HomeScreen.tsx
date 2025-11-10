@@ -2,10 +2,10 @@
 // หน้าจอหลักของเกม - Mobile First Design
 // Main home screen with dragon animation and Chinese cultural design
 
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Button from '../UI/Button';
-import { Sparkles, Volume2, VolumeX, Trophy, HelpCircle } from 'lucide-react';
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Button from "../UI/Button";
+import { Sparkles, Volume2, VolumeX, Trophy, HelpCircle } from "lucide-react";
 
 interface HomeScreenProps {
   onStartGame: () => void;
@@ -45,7 +45,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
       transition: {
         duration: 3,
         repeat: Infinity,
-        ease: 'easeInOut',
+        ease: "easeInOut",
       },
     },
   };
@@ -58,7 +58,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
       y: 0,
       transition: {
         duration: 0.8,
-        ease: 'easeOut',
+        ease: "easeOut",
       },
     },
   };
@@ -94,15 +94,26 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
       transition: {
         duration: 2,
         repeat: Infinity,
-        ease: 'easeInOut',
+        ease: "easeInOut",
       },
     },
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-chinese-red via-red-600 to-chinese-imperial overflow-hidden relative">
+    <div className="min-h-screen overflow-hidden relative">
+      {/* Chinatown Background Image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url(/images/chinatown-bg.jpg)",
+        }}
+      />
+
+      {/* Overlay for better text readability */}
+      <div className="absolute inset-0 bg-gradient-to-b from-red-900/40 via-red-800/50 to-red-900/60 backdrop-blur-[0.5px]"></div>
+
       {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-10">
+      <div className="absolute inset-0 opacity-5">
         <div className="absolute top-10 left-10 w-32 h-32 border-4 border-gold-400 rounded-full animate-pulse-slow"></div>
         <div className="absolute bottom-20 right-10 w-40 h-40 border-4 border-gold-400 rounded-full animate-pulse-slow delay-75"></div>
         <div className="absolute top-1/2 left-1/4 w-24 h-24 border-4 border-gold-400 rotate-45 animate-spin-slow"></div>
@@ -155,9 +166,9 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
             className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-2 drop-shadow-2xl"
             animate={{
               textShadow: [
-                '0 0 20px rgba(255, 215, 0, 0.5)',
-                '0 0 40px rgba(255, 215, 0, 0.8)',
-                '0 0 20px rgba(255, 215, 0, 0.5)',
+                "0 0 20px rgba(255, 215, 0, 0.5)",
+                "0 0 40px rgba(255, 215, 0, 0.8)",
+                "0 0 20px rgba(255, 215, 0, 0.5)",
               ],
             }}
             transition={{ duration: 2, repeat: Infinity }}
@@ -207,7 +218,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
               transition={{
                 duration: 2,
                 repeat: Infinity,
-                ease: 'easeInOut',
+                ease: "easeInOut",
               }}
             />
 
@@ -225,7 +236,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
               transition={{
                 duration: 2,
                 repeat: Infinity,
-                ease: 'easeInOut',
+                ease: "easeInOut",
               }}
             >
               👦

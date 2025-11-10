@@ -2,12 +2,12 @@
 // หน้าจอเลือกระดับความยาก - Mobile First Design
 // Level selection screen with 3 difficulty levels
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import Button from '../UI/Button';
-import { Lock, Star, ChevronLeft, Clock, HelpCircle } from 'lucide-react';
-import { gameLevels } from '../../data/levels';
-import { isLevelUnlocked } from '../../utils/localStorage';
+import React from "react";
+import { motion } from "framer-motion";
+import Button from "../UI/Button";
+import { Lock, Star, ChevronLeft, Clock, HelpCircle } from "lucide-react";
+import { gameLevels } from "../../data/levels";
+import { isLevelUnlocked } from "../../utils/localStorage";
 
 interface LevelSelectScreenProps {
   onSelectLevel: (levelId: number) => void;
@@ -37,7 +37,7 @@ const LevelSelectScreen: React.FC<LevelSelectScreenProps> = ({
       y: 0,
       scale: 1,
       transition: {
-        type: 'spring',
+        type: "spring",
         stiffness: 100,
         damping: 15,
       },
@@ -46,32 +46,43 @@ const LevelSelectScreen: React.FC<LevelSelectScreenProps> = ({
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
-      case 'easy':
-        return 'from-green-400 to-green-600';
-      case 'medium':
-        return 'from-yellow-400 to-orange-500';
-      case 'hard':
-        return 'from-red-500 to-red-700';
+      case "easy":
+        return "from-green-400 to-green-600";
+      case "medium":
+        return "from-yellow-400 to-orange-500";
+      case "hard":
+        return "from-red-500 to-red-700";
       default:
-        return 'from-gray-400 to-gray-600';
+        return "from-gray-400 to-gray-600";
     }
   };
 
   const getDifficultyEmoji = (difficulty: string) => {
     switch (difficulty) {
-      case 'easy':
-        return '😊';
-      case 'medium':
-        return '🤔';
-      case 'hard':
-        return '😤';
+      case "easy":
+        return "😊";
+      case "medium":
+        return "🤔";
+      case "hard":
+        return "😤";
       default:
-        return '❓';
+        return "❓";
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-400 via-red-500 to-chinese-red relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Chinatown Background Image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url(/images/chinatown-bg.jpg)",
+        }}
+      />
+
+      {/* Overlay for better UI visibility */}
+      <div className="absolute inset-0 bg-gradient-to-b from-orange-900/50 via-red-900/60 to-red-900/50 backdrop-blur-[0.5px]"></div>
+
       {/* Background Decorations */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div className="absolute top-20 left-10 w-40 h-40 border-4 border-gold-300 rounded-full animate-pulse-slow"></div>
@@ -134,8 +145,8 @@ const LevelSelectScreen: React.FC<LevelSelectScreenProps> = ({
                     border-4 transition-all duration-300 cursor-pointer
                     ${
                       unlocked
-                        ? 'border-gold-400 hover:border-gold-500 hover:shadow-gold'
-                        : 'border-gray-300 bg-gray-100 opacity-70 cursor-not-allowed'
+                        ? "border-gold-400 hover:border-gold-500 hover:shadow-gold"
+                        : "border-gray-300 bg-gray-100 opacity-70 cursor-not-allowed"
                     }
                   `}
                   onClick={() => unlocked && onSelectLevel(level.id)}
@@ -161,7 +172,7 @@ const LevelSelectScreen: React.FC<LevelSelectScreenProps> = ({
                   {/* Difficulty Emoji */}
                   <div className="text-center mb-4 mt-4">
                     <div className="text-7xl sm:text-8xl mb-3 animate-float">
-                      {unlocked ? emoji : '🔒'}
+                      {unlocked ? emoji : "🔒"}
                     </div>
                   </div>
 
