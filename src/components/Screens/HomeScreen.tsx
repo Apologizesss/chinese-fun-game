@@ -206,7 +206,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
             transform: `translate(${dragonPosition.x}px, ${dragonPosition.y}px)`,
           }}
         >
-          {/* Dragon Illustration Placeholder */}
+          {/* Dragon Rider Illustration */}
           <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80">
             {/* Glow Effect */}
             <motion.div
@@ -222,25 +222,20 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
               }}
             />
 
-            {/* Dragon Icon (Emoji as placeholder - replace with actual image) */}
-            <div className="absolute inset-0 flex items-center justify-center text-9xl sm:text-[12rem] md:text-[14rem] filter drop-shadow-2xl">
-              🐉
-            </div>
-
-            {/* Child riding dragon (Emoji as placeholder) */}
-            <motion.div
-              className="absolute top-1/4 left-1/2 transform -translate-x-1/2 text-5xl sm:text-6xl md:text-7xl"
+            {/* Dragon Rider Image */}
+            <motion.img
+              src="/images/dragon-rider.png"
+              alt="Child riding dragon"
+              className="absolute inset-0 w-full h-full object-contain filter drop-shadow-2xl"
               animate={{
-                rotate: [-5, 5, -5],
+                rotate: [-3, 3, -3],
               }}
               transition={{
                 duration: 2,
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-            >
-              👦
-            </motion.div>
+            />
           </div>
         </motion.div>
 

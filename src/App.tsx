@@ -5,15 +5,23 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import HomeScreen from "./components/Screens/HomeScreen";
+import ModeSelectScreen from "./components/Screens/ModeSelectScreen";
 import LevelSelectScreen from "./components/Screens/LevelSelectScreen";
 import GameScreen from "./components/Screens/GameScreen";
+import BoardGameScreen from "./components/Screens/BoardGameScreen";
 import ResultScreen from "./components/Screens/ResultScreen";
 import HighScoreScreen from "./components/Screens/HighScoreScreen";
 import HowToPlayScreen from "./components/Screens/HowToPlayScreen";
 import { useGameState } from "./hooks/useGameState";
 import { useAudio } from "./hooks/useAudio";
 import { useTimer } from "./hooks/useTimer";
-import { Screen, ScoreResult } from "./types/game.types";
+import {
+  Screen,
+  ScoreResult,
+  GameMode,
+  Difficulty,
+  BoardGameResult,
+} from "./types/game.types";
 import {
   recordGameResult,
   updateDailyStreak,
@@ -24,7 +32,12 @@ import "./index.css";
 
 const App: React.FC = () => {
   const [currentScreen, setCurrentScreen] = useState<Screen>("home");
+  const [selectedMode, setSelectedMode] = useState<GameMode>("quiz");
   const [selectedLevel, setSelectedLevel] = useState<number>(1);
+  const [selectedDifficulty, setSelectedDifficulty] =
+    useState<Difficulty>("easy");
+  const [boardGameResult, setBoardGameResult] =
+    useState<BoardGameResult | null>(null);
 
   // Load settings from localStorage
   const settings = getSettings();
@@ -97,17 +110,57 @@ const App: React.FC = () => {
     setCurrentScreen(screen);
   };
 
+  // Handle mode selection
+  const handleSelectMode = (mode: GameMode) => {
+    setSelectedMode(mode);
+    changeScreen("levelSelect");
+  };
+
   // Handle start game from level select
   const handleStartGame = (levelId: number) => {
     setSelectedLevel(levelId);
-    startGame(levelId);
-    timer.resetTimer(60);
-    timer.startTimer();
-    setCurrentScreen("game");
+
+    // Determine difficulty from level ID
+    const difficulty: Difficulty =
+      levelId === 1 ? "easy" : levelId === 2 ? "medium" : "hard";
+    setSelectedDifficulty(difficulty);
+
+    if (selectedMode === "quiz") {
+      startGame(levelId);
+      timer.resetTimer(60);
+      timer.startTimer();
+      setCurrentScreen("game");
+    } else {
+      setCurrentScreen("boardGame");
+    }
 
     if (audio.musicEnabled) {
       audio.startBackgroundMusic();
     }
+  };
+
+  // Handle board game complete
+  const handleBoardGameComplete = (result: BoardGameResult) => {
+    setBoardGameResult(result);
+    timer.stopTimer();
+    audio.stopBackgroundMusic();
+    audio.playLevelComplete();
+
+    // Convert to ScoreResult format for consistency
+    const scoreResult: ScoreResult = {
+      totalScore: result.totalScore,
+      correctAnswers: result.correctAnswers,
+      wrongAnswers: result.questionsAnswered - result.correctAnswers,
+      timeBonus: 0,
+      comboBonus: 0,
+      stars: result.stars,
+      level: result.level,
+      answers: [],
+      date: result.date,
+    };
+
+    recordGameResult(scoreResult);
+    setCurrentScreen("result");
   };
 
   // Handle game end
@@ -130,6 +183,7 @@ const App: React.FC = () => {
   const handlePlayAgain = () => {
     resetGame();
     timer.resetTimer();
+    setBoardGameResult(null);
     changeScreen("levelSelect");
   };
 
@@ -138,6 +192,7 @@ const App: React.FC = () => {
     resetGame();
     timer.resetTimer();
     audio.stopBackgroundMusic();
+    setBoardGameResult(null);
     changeScreen("home");
   };
 
@@ -215,12 +270,27 @@ const App: React.FC = () => {
             exit="exit"
           >
             <HomeScreen
-              onStartGame={() => changeScreen("levelSelect")}
-              onShowLevelSelect={() => changeScreen("levelSelect")}
+              onStartGame={() => changeScreen("modeSelect")}
+              onShowLevelSelect={() => changeScreen("modeSelect")}
               onShowHighScore={() => changeScreen("highScore")}
               onShowHowToPlay={() => changeScreen("howToPlay")}
               soundEnabled={audio.soundEnabled}
               onToggleSound={handleToggleSound}
+            />
+          </motion.div>
+        )}
+
+        {currentScreen === "modeSelect" && (
+          <motion.div
+            key="modeSelect"
+            variants={pageVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+          >
+            <ModeSelectScreen
+              onSelectMode={handleSelectMode}
+              onBack={() => changeScreen("home")}
             />
           </motion.div>
         )}
@@ -235,7 +305,7 @@ const App: React.FC = () => {
           >
             <LevelSelectScreen
               onSelectLevel={handleStartGame}
-              onBack={() => changeScreen("home")}
+              onBack={() => changeScreen("modeSelect")}
             />
           </motion.div>
         )}
@@ -264,6 +334,25 @@ const App: React.FC = () => {
           </motion.div>
         )}
 
+        {currentScreen === "boardGame" && (
+          <motion.div
+            key="boardGame"
+            variants={pageVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+          >
+            <BoardGameScreen
+              difficulty={selectedDifficulty}
+              onQuit={handleGoHome}
+              onComplete={handleBoardGameComplete}
+              playWord={audio.playWord}
+              soundEnabled={audio.soundEnabled}
+              onToggleSound={handleToggleSound}
+            />
+          </motion.div>
+        )}
+
         {currentScreen === "result" && (
           <motion.div
             key="result"
@@ -273,7 +362,7 @@ const App: React.FC = () => {
             exit="exit"
           >
             <ResultScreen
-              result={getResult()}
+              result={boardGameResult || getResult()}
               onPlayAgain={handlePlayAgain}
               onHome={handleGoHome}
               onShare={() => {

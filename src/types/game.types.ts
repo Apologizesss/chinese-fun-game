@@ -12,16 +12,16 @@ export interface VocabularyWord {
 }
 
 export type Category =
-  | 'numbers'
-  | 'family'
-  | 'colors'
-  | 'greetings'
-  | 'animals'
-  | 'food'
-  | 'body'
-  | 'basic';
+  | "numbers"
+  | "family"
+  | "colors"
+  | "greetings"
+  | "animals"
+  | "food"
+  | "body"
+  | "basic";
 
-export type Difficulty = 'easy' | 'medium' | 'hard';
+export type Difficulty = "easy" | "medium" | "hard";
 
 export interface GameLevel {
   id: number;
@@ -72,12 +72,16 @@ export interface GameState {
 }
 
 export type Screen =
-  | 'home'
-  | 'levelSelect'
-  | 'howToPlay'
-  | 'game'
-  | 'result'
-  | 'highScore';
+  | "home"
+  | "levelSelect"
+  | "howToPlay"
+  | "game"
+  | "result"
+  | "highScore"
+  | "modeSelect"
+  | "boardGame";
+
+export type GameMode = "quiz" | "boardGame";
 
 export interface ScoreResult {
   totalScore: number;
@@ -132,11 +136,11 @@ export interface GameSettings {
   musicEnabled: boolean;
   vibrationEnabled: boolean;
   difficulty: Difficulty;
-  language: 'thai' | 'english';
+  language: "thai" | "english";
 }
 
 export interface AnimationState {
-  dragonState: 'idle' | 'flying' | 'happy' | 'sad' | 'celebrating';
+  dragonState: "idle" | "flying" | "happy" | "sad" | "celebrating";
   showConfetti: boolean;
   currentAnimation: string | null;
 }
@@ -156,20 +160,23 @@ export interface AudioState {
 
 // Utility Types
 export type GameAction =
-  | { type: 'START_GAME'; payload: { level: number } }
-  | { type: 'ANSWER_QUESTION'; payload: { answer: VocabularyWord; timeSpent: number } }
-  | { type: 'NEXT_QUESTION' }
-  | { type: 'PAUSE_GAME' }
-  | { type: 'RESUME_GAME' }
-  | { type: 'END_GAME' }
-  | { type: 'RESET_GAME' }
-  | { type: 'UPDATE_SCORE'; payload: { points: number } }
-  | { type: 'UPDATE_LIVES'; payload: { lives: number } }
-  | { type: 'UPDATE_COMBO'; payload: { combo: number } }
-  | { type: 'UPDATE_TIME'; payload: { time: number } }
-  | { type: 'TOGGLE_SOUND' }
-  | { type: 'TOGGLE_MUSIC' }
-  | { type: 'CHANGE_SCREEN'; payload: { screen: Screen } };
+  | { type: "START_GAME"; payload: { level: number } }
+  | {
+      type: "ANSWER_QUESTION";
+      payload: { answer: VocabularyWord; timeSpent: number };
+    }
+  | { type: "NEXT_QUESTION" }
+  | { type: "PAUSE_GAME" }
+  | { type: "RESUME_GAME" }
+  | { type: "END_GAME" }
+  | { type: "RESET_GAME" }
+  | { type: "UPDATE_SCORE"; payload: { points: number } }
+  | { type: "UPDATE_LIVES"; payload: { lives: number } }
+  | { type: "UPDATE_COMBO"; payload: { combo: number } }
+  | { type: "UPDATE_TIME"; payload: { time: number } }
+  | { type: "TOGGLE_SOUND" }
+  | { type: "TOGGLE_MUSIC" }
+  | { type: "CHANGE_SCREEN"; payload: { screen: Screen } };
 
 export interface GameContextType {
   state: GameState;
@@ -207,3 +214,72 @@ export const LEVEL_TIME_LIMITS = {
   medium: 60,
   hard: 60,
 } as const;
+
+// Board Game Types
+export type TileType =
+  | "start"
+  | "finish"
+  | "treasure" // หีบสมบัติ - bonus points
+  | "pirate" // เรือโจรสลัด - quiz challenge
+  | "map" // แผนที่ - skip ahead
+  | "volcano" // ภูเขาไฟ - go back
+  | "turtle" // เต่า - miss a turn
+  | "pufferfish" // ปลาปักเป้า - penalty
+  | "question" // คำถาม - normal quiz
+  | "lucky" // โชคดี - random bonus
+  | "normal"; // ช่องธรรมดา
+
+export interface BoardTile {
+  id: number;
+  type: TileType;
+  position: { x: number; y: number };
+  icon: string;
+  title: string;
+  titleThai: string;
+  description: string;
+  descriptionThai: string;
+  effect?: TileEffect;
+}
+
+export interface TileEffect {
+  type: "move" | "points" | "skip" | "penalty" | "question" | "bonus";
+  value: number;
+  requiresQuestion?: boolean;
+  question?: Question;
+}
+
+export interface BoardGameState {
+  currentTile: number;
+  totalTiles: number;
+  diceValue: number;
+  isRolling: boolean;
+  canRoll: boolean;
+  skipTurns: number;
+  score: number;
+  questionsAnswered: number;
+  correctAnswers: number;
+  treasuresCollected: number;
+  isMoving: boolean;
+  gameMode: GameMode;
+  level: number;
+  isFinished: boolean;
+}
+
+export interface DiceState {
+  value: number;
+  isRolling: boolean;
+  rollCount: number;
+}
+
+export interface BoardGameResult {
+  totalScore: number;
+  questionsAnswered: number;
+  correctAnswers: number;
+  treasuresCollected: number;
+  turnsUsed: number;
+  tilesReached: number;
+  stars: number;
+  level: number;
+  date: number;
+  completed: boolean;
+}
