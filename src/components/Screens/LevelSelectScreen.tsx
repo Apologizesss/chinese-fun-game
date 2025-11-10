@@ -5,18 +5,30 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Button from "../UI/Button";
-import { Lock, Star, ChevronLeft, Clock, HelpCircle } from "lucide-react";
+import {
+  Lock,
+  Star,
+  ChevronLeft,
+  Clock,
+  HelpCircle,
+  Dice6,
+  Zap,
+} from "lucide-react";
 import { gameLevels } from "../../data/levels";
 import { isLevelUnlocked } from "../../utils/localStorage";
+import { getBoardInfo } from "../../data/boardTiles";
+import { GameMode } from "../../types/game.types";
 
 interface LevelSelectScreenProps {
   onSelectLevel: (levelId: number) => void;
   onBack: () => void;
+  gameMode?: GameMode;
 }
 
 const LevelSelectScreen: React.FC<LevelSelectScreenProps> = ({
   onSelectLevel,
   onBack,
+  gameMode = "quiz",
 }) => {
   // Animation variants
   const containerVariants = {
@@ -111,12 +123,26 @@ const LevelSelectScreen: React.FC<LevelSelectScreenProps> = ({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
+          {/* Mode Icon */}
+          <div className="flex items-center justify-center gap-4 mb-4">
+            {gameMode === "quiz" ? (
+              <Zap className="w-12 h-12 text-gold-300" />
+            ) : (
+              <Dice6 className="w-12 h-12 text-gold-300" />
+            )}
+          </div>
+
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-3 drop-shadow-2xl">
-            Select Level
+            {gameMode === "quiz" ? "Quiz Mode" : "Board Game Mode"}
           </h1>
           <h2 className="font-thai text-3xl sm:text-4xl font-bold text-gold-300 mb-2 drop-shadow-lg">
-            เลือกระดับความยาก
+            {gameMode === "quiz" ? "โหมดตอบคำถาม" : "โหมดกระดาน"}
           </h2>
+          <p className="font-display text-lg text-white/80 mb-2">
+            {gameMode === "quiz"
+              ? "Fast-paced question & answer"
+              : "Journey through China adventure"}
+          </p>
           <p className="font-chinese text-2xl text-gold-200">选择难度</p>
         </motion.div>
 
@@ -131,6 +157,12 @@ const LevelSelectScreen: React.FC<LevelSelectScreenProps> = ({
             const unlocked = isLevelUnlocked(level.id);
             const difficultyColor = getDifficultyColor(level.difficulty);
             const emoji = getDifficultyEmoji(level.difficulty);
+
+            // Get board game info if in board game mode
+            const boardInfo =
+              gameMode === "boardGame"
+                ? getBoardInfo(level.difficulty as "easy" | "medium" | "hard")
+                : null;
 
             return (
               <motion.div
@@ -186,55 +218,91 @@ const LevelSelectScreen: React.FC<LevelSelectScreenProps> = ({
                     </p>
                   </div>
 
-                  {/* Level Details */}
+                  {/* Level Details - Mode Specific */}
                   <div className="space-y-3 mb-4">
-                    <div className="flex items-center justify-center gap-2 text-gray-700">
-                      <Clock className="w-5 h-5" />
-                      <span className="font-thai text-base">
-                        {level.timeLimit} วินาที
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-center gap-2 text-gray-700">
-                      <HelpCircle className="w-5 h-5" />
-                      <span className="font-thai text-base">
-                        {level.questionsCount} คำถาม
-                      </span>
-                    </div>
+                    {gameMode === "quiz" ? (
+                      <>
+                        <div className="flex items-center justify-center gap-2 text-gray-700">
+                          <Clock className="w-5 h-5" />
+                          <span className="font-thai text-base">
+                            {level.timeLimit} วินาที
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-center gap-2 text-gray-700">
+                          <HelpCircle className="w-5 h-5" />
+                          <span className="font-thai text-base">
+                            {level.questionsCount} คำถาม
+                          </span>
+                        </div>
+                      </>
+                    ) : (
+                      boardInfo && (
+                        <>
+                          <div className="flex items-center justify-center gap-2 text-gray-700">
+                            <Dice6 className="w-5 h-5" />
+                            <span className="font-thai text-base">
+                              {boardInfo.totalTiles} ช่อง
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-center gap-2 text-gray-700">
+                            <span className="text-lg">🧧</span>
+                            <span className="font-thai text-base">
+                              {boardInfo.treasureCount} ซองแดง
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-center gap-2 text-gray-700">
+                            <span className="text-lg">🐉</span>
+                            <span className="font-thai text-base">
+                              {boardInfo.dragonCount} มังกร
+                            </span>
+                          </div>
+                        </>
+                      )
+                    )}
                   </div>
 
-                  {/* Level Features */}
-                  <div className="bg-gray-50 rounded-xl p-3 mb-4">
-                    <p className="text-xs font-thai text-gray-600 text-center mb-2">
-                      แสดง:
-                    </p>
-                    <div className="flex flex-wrap gap-2 justify-center">
-                      {level.showChinese && (
-                        <span className="badge bg-red-100 text-red-700 text-xs">
-                          汉字
-                        </span>
-                      )}
-                      {level.showPinyin && (
-                        <span className="badge bg-blue-100 text-blue-700 text-xs">
-                          Pinyin
-                        </span>
-                      )}
-                      {level.showThai && (
-                        <span className="badge bg-green-100 text-green-700 text-xs">
-                          ไทย
-                        </span>
-                      )}
-                      {level.showImage && (
-                        <span className="badge bg-purple-100 text-purple-700 text-xs">
-                          🖼️ รูป
-                        </span>
-                      )}
-                      {level.audioOnly && (
-                        <span className="badge bg-yellow-100 text-yellow-700 text-xs">
-                          🔊 เสียง
-                        </span>
-                      )}
+                  {/* Level Features - Only for Quiz Mode */}
+                  {gameMode === "quiz" && (
+                    <div className="bg-gray-50 rounded-xl p-3 mb-4">
+                      <p className="text-xs font-thai text-gray-600 text-center mb-2">
+                        แสดง:
+                      </p>
+                      <div className="flex flex-wrap gap-2 justify-center">
+                        {level.showChinese && (
+                          <span className="badge bg-red-100 text-red-700 text-xs">
+                            汉字
+                          </span>
+                        )}
+                        {level.showPinyin && (
+                          <span className="badge bg-blue-100 text-blue-700 text-xs">
+                            Pinyin
+                          </span>
+                        )}
+                        {level.showThai && (
+                          <span className="badge bg-green-100 text-green-700 text-xs">
+                            ไทย
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
+                  )}
+
+                  {/* Board Game Features */}
+                  {gameMode === "boardGame" && boardInfo && (
+                    <div className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl p-3 mb-4 border-2 border-orange-200">
+                      <p className="text-xs font-thai text-gray-600 text-center mb-2">
+                        ความท้าทาย:
+                      </p>
+                      <div className="flex flex-wrap gap-2 justify-center text-xs">
+                        <span className="badge bg-blue-100 text-blue-700">
+                          📚 {boardInfo.questionCount} คำถาม
+                        </span>
+                        <span className="badge bg-purple-100 text-purple-700">
+                          ⭐ {boardInfo.specialCount} พิเศษ
+                        </span>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Stars (Placeholder for completed levels) */}
                   {unlocked && (

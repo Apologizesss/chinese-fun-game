@@ -306,6 +306,7 @@ const App: React.FC = () => {
             <LevelSelectScreen
               onSelectLevel={handleStartGame}
               onBack={() => changeScreen("modeSelect")}
+              gameMode={selectedMode}
             />
           </motion.div>
         )}
